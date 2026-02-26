@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroFarm – Welcome</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'agro-yellow': '#F5D000',
+            'agro-green-dark': '#2D6A2D',
+            'agro-peach': '#E8B97A',
+          },
+          fontFamily: {
+            'nunito': ['Nunito', 'sans-serif'],
+            'poppins': ['Poppins', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: #1a1a2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: min(390px, 100vw);
+      height: min(844px, 100svh);
+      overflow: hidden;
+      border-radius: clamp(0px, 5vw, 44px);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      background: #000;
+    }
+
+    @media (max-width: 430px) {
+
+      html,
+      body {
+        background: #000;
+      }
+
+      .phone-frame {
+        border-radius: 0;
+        box-shadow: none;
+        width: 100vw;
+        height: 100svh;
+      }
+    }
+
+    .bg-farm {
+      position: absolute;
+      inset: 0;
+      background-image: url('./src/assets/bg.png');
+      background-size: cover;
+      background-position: center bottom;
+    }
+
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+          rgba(40, 55, 70, 0.85) 0%,
+          rgba(40, 55, 70, 0.62) 35%,
+          rgba(30, 45, 30, 0.38) 60%,
+          rgba(20, 35, 20, 0.52) 100%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Status bar */
+    .status-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: clamp(10px, 3vw, 14px) clamp(14px, 4vw, 20px) 0;
+    }
+
+    .status-time {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: clamp(13px, 3.5vw, 15px);
+      color: white;
+    }
+
+    .status-icons {
+      display: flex;
+      gap: clamp(4px, 1.5vw, 6px);
+      align-items: center;
+      color: white;
+      font-size: clamp(11px, 3vw, 13px);
+    }
+
+    /* Header row */
+    .header-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 2.5vw, 12px);
+      padding: clamp(10px, 3vw, 18px) clamp(14px, 4vw, 20px) 0;
+    }
+
+    .logo-badge {
+      width: clamp(44px, 12vw, 54px);
+      height: clamp(44px, 12vw, 54px);
+      background: #2D6A2D;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .logo-badge i {
+      color: white;
+      font-size: clamp(16px, 4.5vw, 22px);
+    }
+
+    .logo-text-small {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(7px, 2vw, 9px);
+      color: white;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .welcome-text {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(32px, 10vw, 42px);
+      font-weight: 900;
+      color: #F5D000;
+      letter-spacing: -0.5px;
+      font-style: italic;
+    }
+
+    /* Farmer circle */
+    .farmer-circle-wrap {
+      margin-top: clamp(16px, 5vw, 28px);
+      width: clamp(140px, 40vw, 175px);
+      height: clamp(140px, 40vw, 175px);
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .farmer-svg {
+      width: clamp(80px, 22vw, 105px);
+      height: clamp(80px, 22vw, 105px);
+    }
+
+    /* Farmer label */
+    .farmer-label {
+      margin-top: clamp(18px, 5vw, 26px);
+      background: #E8B97A;
+      border-radius: clamp(10px, 3vw, 14px);
+      padding: clamp(8px, 2.5vw, 11px) clamp(36px, 11vw, 52px);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: clamp(18px, 5.5vw, 24px);
+      color: #1a1a1a;
+      letter-spacing: 0.2px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Spacer */
+    .spacer {
+      flex: 1;
+    }
+
+    /* Get Started button */
+    .btn-get-started {
+      background: #F5D000;
+      border-radius: 999px;
+      padding: clamp(13px, 4vw, 17px) clamp(40px, 12vw, 58px);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: clamp(16px, 4.8vw, 20px);
+      color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 2vw, 10px);
+      box-shadow: 0 6px 24px rgba(245, 208, 0, 0.45);
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      margin-bottom: clamp(28px, 8vw, 42px);
+    }
+
+    .btn-get-started:active {
+      transform: scale(0.97);
+      box-shadow: 0 3px 12px rgba(245, 208, 0, 0.35);
+    }
+
+    .btn-get-started i {
+      font-size: clamp(14px, 4vw, 17px);
+    }
+
+    /* Home indicator */
+    .home-indicator {
+      width: clamp(100px, 30vw, 130px);
+      height: 4px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 2px;
+      margin-bottom: clamp(6px, 2vw, 10px);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="phone-frame">
+    <!-- Background -->
+    <div class="bg-farm"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Content -->
+    <div class="content">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-full"></i>
+        </div>
+      </div>
+
+      <!-- Header: Logo + Welcome -->
+      <div class="header-row">
+        <div class="logo-badge">
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <i class="fa-solid fa-seedling"></i>
+            <span class="logo-text-small">AgroFarm</span>
+          </div>
+        </div>
+        <span class="welcome-text">Welcome !</span>
+      </div>
+
+      <!-- Farmer Illustration Circle -->
+      <div class="farmer-circle-wrap">
+        <svg class="farmer-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Hat brim -->
+          <ellipse cx="52" cy="34" rx="26" ry="6" fill="none" stroke="#111" stroke-width="2.5" />
+          <!-- Hat top -->
+          <rect x="38" y="16" width="28" height="18" rx="3" fill="none" stroke="#111" stroke-width="2.5" />
+          <!-- Head -->
+          <circle cx="52" cy="48" r="14" fill="none" stroke="#111" stroke-width="2.5" />
+          <!-- Neck -->
+          <line x1="52" y1="62" x2="52" y2="66" stroke="#111" stroke-width="2.5" />
+          <!-- Body / overalls bib -->
+          <path d="M40 66 L40 90 L64 90 L64 66 Z" fill="none" stroke="#111" stroke-width="2.5"
+            stroke-linejoin="round" />
+          <!-- Shoulders -->
+          <line x1="40" y1="66" x2="32" y2="82" stroke="#111" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="64" y1="66" x2="72" y2="82" stroke="#111" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Overalls straps -->
+          <line x1="47" y1="66" x2="45" y2="74" stroke="#111" stroke-width="2" stroke-linecap="round" />
+          <line x1="57" y1="66" x2="59" y2="74" stroke="#111" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Plant stem -->
+          <path d="M88 95 Q88 75 88 55" stroke="#111" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Left leaf -->
+          <path d="M88 75 Q76 65 78 52 Q90 62 88 75" fill="none" stroke="#111" stroke-width="2" />
+          <!-- Right leaf -->
+          <path d="M88 65 Q100 55 102 43 Q90 52 88 65" fill="none" stroke="#111" stroke-width="2" />
+          <!-- Top bud -->
+          <path d="M88 55 Q84 48 88 42 Q92 48 88 55" fill="none" stroke="#111" stroke-width="2" />
+        </svg>
+      </div>
+
+      <!-- Farmer Label -->
+      <div class="farmer-label">Farmer</div>
+
+      <div class="spacer"></div>
+
+      <!-- Get Started Button -->
+      <a href="./screen-two.html" class="btn-get-started">
+        Get Started &nbsp;<i class="fa-solid fa-angles-right"></i>
+      </a>
+
+      <!-- Home Indicator -->
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+</body>
+
+</html>

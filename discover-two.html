@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AgroFarm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Background farm image */
+    .bg-farm {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80');
+      background-size: cover;
+      background-position: center bottom;
+      z-index: 0;
+    }
+
+    /* Dark overlay at top */
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(30, 40, 55, 0.82) 0%,
+        rgba(30, 40, 55, 0.60) 38%,
+        rgba(30, 40, 55, 0.15) 58%,
+        rgba(0,0,0,0.05) 100%
+      );
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(40px, 10vh, 90px) 24px 0;
+      gap: clamp(12px, 3vh, 24px);
+    }
+
+    /* Logo circle */
+    .logo-circle {
+      width: clamp(120px, 28vw, 165px);
+      height: clamp(120px, 28vw, 165px);
+      border-radius: 50%;
+      background-color: #1e6b2e;
+      border: 4px solid #2d8a40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.35);
+      gap: 2px;
+    }
+
+    .logo-icon-wrap {
+      position: relative;
+      width: clamp(52px, 12vw, 72px);
+      height: clamp(52px, 12vw, 72px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Leaf icon */
+    .leaf-icon {
+      font-size: clamp(28px, 7vw, 40px);
+      color: #ffffff;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Person silhouette on top of leaf */
+    .person-icon {
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(14px, 3.5vw, 20px);
+      color: #ffffff;
+      z-index: 2;
+    }
+
+    .logo-text {
+      font-size: clamp(14px, 3.8vw, 19px);
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    /* Tagline */
+    .tagline {
+      font-size: clamp(13px, 3.5vw, 17px);
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.65;
+      max-width: 340px;
+      font-weight: 400;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+      padding: 0 8px;
+    }
+
+    /* Bottom section */
+    .bottom-area {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 0 clamp(20px, 6vw, 40px) clamp(28px, 6vh, 50px);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(14px, 4vh, 24px);
+    }
+
+    /* Discover More button */
+    .btn-discover {
+      background-color: #2d8a40;
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(12px, 3.2vw, 15px);
+      font-weight: 500;
+      padding: clamp(12px, 3vh, 16px) clamp(18px, 5vw, 28px);
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+      line-height: 1.25;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+
+    /* Skip button */
+    .btn-skip {
+      background-color: #e8f54a;
+      color: #1a1a1a;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(13px, 3.5vw, 16px);
+      font-weight: 600;
+      padding: clamp(12px, 3vh, 16px) clamp(20px, 5.5vw, 32px);
+      cursor: pointer;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .btn-skip .chevrons {
+      font-size: clamp(11px, 2.8vw, 14px);
+      display: flex;
+      gap: -2px;
+    }
+
+    /* Home indicator bar */
+    .home-indicator {
+      width: 36%;
+      max-width: 130px;
+      height: 4px;
+      background: rgba(255,255,255,0.55);
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+
+    /* Status bar icons */
+    .status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: clamp(10px, 2.5vh, 16px) 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-time {
+      font-size: clamp(13px, 3.5vw, 16px);
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      font-size: clamp(11px, 2.8vw, 14px);
+    }
+
+    /* Pagination dots (optional, to show it's a multi-screen onboarding) */
+    .dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: clamp(10px, 2.5vh, 18px);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+    }
+
+    .dot.active {
+      background: #e8f54a;
+      width: 22px;
+      border-radius: 4px;
+    }
+
+    /* Responsive: very small screens */
+    @media (max-height: 600px) {
+      .content { padding-top: 28px; gap: 10px; }
+      .logo-circle { width: 100px; height: 100px; }
+      .tagline { font-size: 12px; }
+    }
+
+    @media (min-width: 480px) {
+      .screen { max-width: 430px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body class="bg-gray-900">
+
+<div class="screen">
+  <!-- Background -->
+  <div class="bg-farm"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Status bar -->
+  <div class="status-bar">
+    <span class="status-time">9:41</span>
+    <div class="status-icons">
+      <i class="fa-solid fa-signal"></i>
+      <i class="fa-solid fa-wifi"></i>
+      <i class="fa-solid fa-battery-full"></i>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <!-- Logo -->
+    <div class="logo-circle">
+      <div class="logo-icon-wrap">
+        <!-- Leaf base -->
+        <i class="fa-solid fa-seedling leaf-icon"></i>
+        <!-- Person on top -->
+        <i class="fa-solid fa-person person-icon"></i>
+      </div>
+      <span class="logo-text">AgroFarm</span>
+    </div>
+
+    <!-- Tagline -->
+    <p class="tagline">
+      Access expert agricultural guidance tailored to your needs, ensuring optimal productivity and success in your farming endeavors.
+    </p>
+  </div>
+
+  <!-- Bottom Buttons -->
+  <div class="bottom-area">
+    <!-- Pagination dots -->
+    <div class="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-discover">
+        Discover<br>More
+      </button>
+      <button class="btn-skip">
+        <span>Skip</span>
+        <span class="chevrons">
+          <i class="fa-solid fa-chevron-right" style="font-size:0.85em;"></i>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.85em; margin-left:-4px;"></i>
+        </span>
+      </button>
+    </div>
+
+    <!-- Home indicator -->
+    <div class="home-indicator"></div>
+  </div>
+</div>
+
+</body>
+</html>

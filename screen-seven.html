@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fertilizer Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+    * { font-family: 'Nunito', sans-serif; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #e8ede8;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .phone-wrapper {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: #f0f4f0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      width: 100%;
+      padding-bottom: min(40%, 160px);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.18) 100%),
+        url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=860&q=80') center/cover no-repeat;
+    }
+
+    .hero-title {
+      position: absolute;
+      bottom: 10%;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: clamp(1.8rem, 7vw, 2.8rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+      padding: 0 1rem;
+    }
+
+    /* Status bar */
+    .status-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: clamp(6px, 2vw, 10px) clamp(10px, 3vw, 18px);
+      z-index: 10;
+    }
+
+    .status-time {
+      font-size: clamp(0.75rem, 3vw, 0.95rem);
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .status-icons {
+      display: flex;
+      gap: clamp(4px, 1.5vw, 8px);
+      align-items: center;
+      color: #fff;
+      font-size: clamp(0.6rem, 2.5vw, 0.85rem);
+    }
+
+    /* Content area */
+    .content {
+      flex: 1;
+      padding: clamp(10px, 3vw, 16px) clamp(10px, 3.5vw, 18px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 3vw, 14px);
+      overflow-y: auto;
+      padding-bottom: clamp(70px, 18vw, 90px);
+    }
+
+    /* Top row */
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-crop {
+      background: #7ecb35;
+      color: #1a3a00;
+      font-weight: 800;
+      font-size: clamp(0.85rem, 3.5vw, 1.05rem);
+      border-radius: 10px;
+      padding: clamp(8px, 2.5vw, 12px) clamp(18px, 5vw, 32px);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .btn-week {
+      background: #fff;
+      color: #2563eb;
+      font-weight: 700;
+      font-size: clamp(0.82rem, 3vw, 0.95rem);
+      border-radius: 8px;
+      padding: clamp(8px, 2.5vw, 12px) clamp(14px, 4vw, 24px);
+      border: 2px solid #c7d9f5;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Info card */
+    .info-card {
+      background: #f5c842;
+      border-radius: 16px;
+      padding: clamp(14px, 4vw, 22px) clamp(14px, 4vw, 20px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: clamp(0.78rem, 3vw, 0.92rem);
+      color: #2d2d2d;
+      margin-bottom: clamp(4px, 1.5vw, 8px);
+    }
+
+    .info-label {
+      min-width: clamp(90px, 28vw, 130px);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .info-colon {
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .info-val {
+      font-weight: 600;
+    }
+
+    .fertilizer-img {
+      position: absolute;
+      top: clamp(10px, 3vw, 16px);
+      right: clamp(10px, 3vw, 16px);
+      width: clamp(52px, 14vw, 74px);
+      height: clamp(62px, 17vw, 90px);
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .how-to-title {
+      font-weight: 800;
+      font-size: clamp(0.78rem, 3vw, 0.92rem);
+      color: #1a1a1a;
+      margin: clamp(8px, 2.5vw, 14px) 0 clamp(4px, 1.5vw, 8px);
+    }
+
+    .steps-list {
+      padding-left: clamp(14px, 4vw, 20px);
+      margin: 0;
+    }
+
+    .steps-list li {
+      font-size: clamp(0.72rem, 2.7vw, 0.85rem);
+      color: #2d2d2d;
+      margin-bottom: clamp(4px, 1.2vw, 6px);
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    /* Inquiry row */
+    .inquiry-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: clamp(8px, 2.5vw, 14px);
+      gap: 0;
+    }
+
+    .inquiry-input {
+      background: #fff;
+      border: none;
+      outline: none;
+      font-size: clamp(0.72rem, 2.7vw, 0.85rem);
+      color: #aaa;
+      padding: clamp(7px, 2vw, 10px) clamp(10px, 3vw, 14px);
+      border-radius: 8px 0 0 8px;
+      width: clamp(110px, 35vw, 160px);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+    }
+
+    .inquiry-btn {
+      background: #1fa84e;
+      border: none;
+      color: #fff;
+      padding: clamp(7px, 2vw, 10px) clamp(10px, 3vw, 14px);
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      font-size: clamp(0.75rem, 2.7vw, 0.9rem);
+      display: flex;
+      align-items: center;
+    }
+
+    /* Nav week buttons */
+    .week-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-prev {
+      background: #f06170;
+      color: #fff;
+      font-weight: 800;
+      font-size: clamp(0.78rem, 3vw, 0.92rem);
+      border-radius: 12px;
+      padding: clamp(10px, 3vw, 14px) clamp(14px, 4vw, 22px);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-next {
+      background: #22c55e;
+      color: #fff;
+      font-weight: 800;
+      font-size: clamp(0.78rem, 3vw, 0.92rem);
+      border-radius: 12px;
+      padding: clamp(10px, 3vw, 14px) clamp(14px, 4vw, 22px);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      border-top: 1.5px solid #e5e7eb;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: clamp(10px, 3vw, 16px) 0 clamp(12px, 3.5vw, 18px);
+      z-index: 100;
+    }
+
+    .nav-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #374151;
+      font-size: clamp(1.1rem, 5vw, 1.45rem);
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .nav-icon:hover { color: #22c55e; }
+
+    /* fertilizer sack placeholder */
+    .fert-sack {
+      position: absolute;
+      top: clamp(12px, 3.5vw, 20px);
+      right: clamp(12px, 3.5vw, 18px);
+      width: clamp(52px, 14vw, 74px);
+      background: linear-gradient(135deg, #e8a020, #c07010);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(6px,2vw,10px) clamp(4px,1.5vw,8px);
+      gap: 2px;
+    }
+    .fert-sack .sack-icon {
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      color: #fff;
+    }
+    .fert-sack .sack-label {
+      font-size: clamp(0.38rem, 1.5vw, 0.52rem);
+      font-weight: 800;
+      color: #fff;
+      text-align: center;
+      line-height: 1.2;
+      letter-spacing: 0.3px;
+    }
+    .fert-sack .sack-sub {
+      font-size: clamp(0.32rem, 1.2vw, 0.44rem);
+      font-weight: 700;
+      color: #ffe0b0;
+      text-align: center;
+    }
+
+    @media (max-width: 360px) {
+      .btn-crop { padding: 7px 12px; }
+      .btn-week { padding: 7px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-wrapper">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-full"></i>
+        </div>
+      </div>
+      <div class="hero-title">Fertilizer Guide</div>
+    </div>
+
+    <!-- Scrollable content -->
+    <div class="content">
+
+      <!-- Top row: crop + week -->
+      <div class="top-row">
+        <button class="btn-crop">Coconut</button>
+        <button class="btn-week">Week - 4</button>
+      </div>
+
+      <!-- Info Card -->
+      <div class="info-card">
+
+        <!-- Fertilizer sack icon (top right) -->
+        <div class="fert-sack">
+          <i class="fa-solid fa-bag-shopping sack-icon"></i>
+          <span class="sack-label">COCONUT<br>APM</span>
+          <span class="sack-sub">(D)</span>
+        </div>
+
+        <!-- Details (with right padding to avoid overlap) -->
+        <div style="padding-right: clamp(60px, 18vw, 90px);">
+          <div class="info-row">
+            <span class="info-label">Fertilizer Category</span>
+            <span class="info-colon">:</span>
+            <span class="info-val">Coconut APM (D)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Ratio</span>
+            <span class="info-colon">:</span>
+            <span class="info-val">12 : 06 : 32</span>
+          </div>
+        </div>
+
+        <div class="how-to-title">How to Apply :-</div>
+        <ol class="steps-list">
+          <li>Fertilizer should be applied in a circular pattern, 1 foot away from the base of the plant in the first 1 – 1½ years.</li>
+          <li>Distance of application from the base of the tree should gradually increase with growth.</li>
+        </ol>
+
+        <!-- Inquiry -->
+        <div class="inquiry-row">
+          <input class="inquiry-input" type="text" placeholder="Write Inquiry" />
+          <button class="inquiry-btn">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Week nav -->
+      <div class="week-nav">
+        <button class="btn-prev">
+          <i class="fa-solid fa-backward-step"></i>
+          Pervious Week
+        </button>
+        <button class="btn-next">
+          Next Week
+          <i class="fa-solid fa-forward-step"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Bottom nav -->
+    <nav class="bottom-nav">
+      <div class="nav-icon"><i class="fa-solid fa-house"></i></div>
+      <div class="nav-icon"><i class="fa-solid fa-bars"></i></div>
+      <div class="nav-icon"><i class="fa-regular fa-circle-user"></i></div>
+      <div class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+    </nav>
+
+  </div>
+</body>
+</html>

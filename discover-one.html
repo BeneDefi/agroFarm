@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroFarm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: 'Nunito', sans-serif;
+      background: #1a1a2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-shell {
+      position: relative;
+      width: min(393px, 100vw);
+      height: min(852px, 100svh);
+      overflow: hidden;
+      border-radius: clamp(0px, 4vw, 44px);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.7);
+    }
+
+    /* Full background image */
+    .bg-farm {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(40, 55, 80, 0.72) 0%,
+          rgba(30, 45, 65, 0.5) 28%,
+          rgba(20, 40, 20, 0.15) 50%,
+          rgba(15, 30, 15, 0.55) 80%,
+          rgba(10, 25, 10, 0.75) 100%
+        ),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80') center/cover no-repeat;
+    }
+
+    /* Status bar */
+    .status-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(10px, 2.5vw, 16px) clamp(14px, 4vw, 22px) 0;
+      height: clamp(44px, 6vh, 54px);
+    }
+
+    .status-time {
+      font-size: clamp(13px, 3.5vw, 16px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: clamp(4px, 1.2vw, 8px);
+      color: #fff;
+      font-size: clamp(10px, 2.8vw, 14px);
+    }
+
+    .battery-icon {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* Logo area */
+    .logo-area {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: clamp(24px, 5vh, 52px);
+    }
+
+    .logo-circle {
+      width: clamp(120px, 32vw, 175px);
+      height: clamp(120px, 32vw, 175px);
+      border-radius: 50%;
+      background: #2d7a3a;
+      border: clamp(3px, 0.8vw, 5px) solid rgba(255,255,255,0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 clamp(2px, 0.5vw, 3px) rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-circle::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.18), transparent 60%);
+    }
+
+    .logo-icon-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* SVG logo figure */
+    .logo-svg {
+      width: clamp(52px, 14vw, 80px);
+      height: clamp(52px, 14vw, 80px);
+      margin-bottom: clamp(4px, 1vw, 6px);
+    }
+
+    .logo-text {
+      font-size: clamp(13px, 3.5vw, 18px);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.04em;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Tagline */
+    .tagline-area {
+      position: relative;
+      z-index: 10;
+      padding: clamp(28px, 5vh, 52px) clamp(24px, 8vw, 50px) 0;
+      text-align: center;
+    }
+
+    .tagline {
+      color: #fff;
+      font-size: clamp(13px, 3.8vw, 18px);
+      font-weight: 500;
+      line-height: 1.6;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+      letter-spacing: 0.01em;
+    }
+
+    /* Spacer */
+    .spacer { flex: 1; }
+
+    /* Buttons row */
+    .buttons-row {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 6vw, 40px) clamp(28px, 5vh, 44px);
+      gap: clamp(12px, 3vw, 20px);
+    }
+
+    .btn-discover {
+      flex: 1;
+      background: #2d7a3a;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(11px, 3vw, 15px);
+      font-weight: 700;
+      border: none;
+      border-radius: 9999px;
+      padding: clamp(10px, 2.5vh, 16px) clamp(14px, 3vw, 20px);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.3;
+      box-shadow: 0 4px 20px rgba(45,122,58,0.5);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-skip {
+      flex: 1;
+      background: #e8e817;
+      color: #222;
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(13px, 3.5vw, 17px);
+      font-weight: 800;
+      border: none;
+      border-radius: 9999px;
+      padding: clamp(10px, 2.5vh, 16px) clamp(14px, 3vw, 20px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(4px, 1vw, 8px);
+      box-shadow: 0 4px 20px rgba(232,232,23,0.4);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-skip .chevrons {
+      font-size: clamp(11px, 2.8vw, 15px);
+      font-weight: 900;
+    }
+
+    /* Home indicator */
+    .home-indicator {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      padding-bottom: clamp(6px, 1.5vh, 10px);
+    }
+
+    .home-bar {
+      width: clamp(100px, 28vw, 134px);
+      height: clamp(4px, 0.6vh, 5px);
+      background: rgba(255,255,255,0.6);
+      border-radius: 9999px;
+    }
+
+    /* Full height flex column */
+    .screen {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-shell">
+    <div class="bg-farm"></div>
+
+    <div class="screen">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <span class="battery-icon">
+            <i class="fa-solid fa-battery-full"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Logo -->
+      <div class="logo-area">
+        <div class="logo-circle">
+          <div class="logo-icon-wrap">
+            <!-- SVG: person above leaf -->
+            <svg class="logo-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Person silhouette -->
+              <circle cx="40" cy="16" r="7" fill="white"/>
+              <!-- Body arms raised -->
+              <path d="M28 34 Q32 26 40 24 Q48 26 52 34" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <!-- Arms spreading up -->
+              <path d="M28 34 L18 24" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M52 34 L62 24" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Body -->
+              <path d="M36 36 L36 48 M44 36 L44 48" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Big leaf -->
+              <path d="M40 78 C40 78 18 62 20 46 C22 32 36 30 40 50 C44 30 58 32 60 46 C62 62 40 78 40 78Z" fill="white" opacity="0.9"/>
+              <!-- Leaf vein -->
+              <path d="M40 78 L40 50" stroke="#2d7a3a" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Small right leaf -->
+              <path d="M52 42 C52 42 62 36 64 44 C66 50 56 54 52 48 C50 44 52 42 52 42Z" fill="white" opacity="0.7"/>
+            </svg>
+            <span class="logo-text">AgroFarm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tagline -->
+      <div class="tagline-area">
+        <p class="tagline">
+          Explore our vibrant marketplace<br>
+          where farmers and dealers converge<br>
+          to exchange a diverse array of<br>
+          agricultural products.
+        </p>
+      </div>
+
+      <div class="spacer"></div>
+
+      <!-- Buttons -->
+      <div class="buttons-row">
+        <button class="btn-discover">
+          Discover<br>More
+        </button>
+        <button class="btn-skip">
+          Skip
+          <span class="chevrons">
+            <i class="fa-solid fa-angles-right"></i>
+          </span>
+        </button>
+      </div>
+
+      <!-- Home Indicator -->
+      <div class="home-indicator">
+        <div class="home-bar"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

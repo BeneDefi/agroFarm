@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Success</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    @keyframes scaleIn {
+      0% { transform: scale(0); opacity: 0; }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes checkDraw {
+      0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .circle-anim {
+      animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+    }
+    .check-anim {
+      animation: checkDraw 0.4s ease-out 0.55s both;
+    }
+    .bar-anim {
+      animation: fadeUp 0.5s ease-out 0.8s both;
+    }
+  </style>
+</head>
+<body class="bg-gray-200 min-h-screen flex items-center justify-center p-0">
+
+  <!-- Phone shell (visible on larger screens, full screen on mobile) -->
+  <div class="relative bg-gray-200 w-full max-w-sm min-h-screen flex flex-col overflow-hidden shadow-2xl">
+
+    <!-- Status Bar -->
+    <div class="flex items-center justify-between px-5 pt-3 pb-1">
+      <span class="text-sm font-semibold text-black">9:41</span>
+      <div class="flex items-center gap-1.5 text-black text-xs">
+        <i class="fa-solid fa-signal text-sm"></i>
+        <i class="fa-solid fa-wifi text-sm"></i>
+        <i class="fa-solid fa-battery-full text-base"></i>
+      </div>
+    </div>
+
+    <!-- Back to Marketplace -->
+    <div class="mx-4 mt-2 mb-4">
+      <div class="bg-white rounded-2xl px-4 py-4 flex items-center gap-3 shadow-sm cursor-pointer">
+        <i class="fa-solid fa-arrow-left text-black text-base"></i>
+        <span class="text-black font-medium text-base">Back to Marketplace</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col items-center justify-center px-6 pb-4">
+      <!-- Green Circle with Checkmark -->
+      <div class="circle-anim w-48 h-48 sm:w-52 sm:h-52 rounded-full bg-green-500 flex items-center justify-center shadow-lg">
+        <i class="check-anim fa-solid fa-check text-white" style="font-size: clamp(4rem, 14vw, 5.5rem);"></i>
+      </div>
+    </div>
+
+    <!-- Payment Success Banner -->
+    <div class="bar-anim mx-4 mb-4">
+      <div class="bg-black rounded-xl py-4 flex items-center justify-center">
+        <span class="text-white font-bold text-xl tracking-wide">Payment Success !</span>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bg-white border-t border-gray-100 px-2 py-3">
+      <div class="flex items-center justify-around">
+        <!-- Home -->
+        <button class="flex flex-col items-center justify-center p-2 text-black hover:text-green-500 transition-colors">
+          <i class="fa-solid fa-house text-2xl"></i>
+        </button>
+        <!-- Menu -->
+        <button class="flex flex-col items-center justify-center p-2 text-black hover:text-green-500 transition-colors">
+          <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+        <!-- Profile -->
+        <button class="flex flex-col items-center justify-center p-2 text-black hover:text-green-500 transition-colors">
+          <i class="fa-regular fa-circle-user text-2xl"></i>
+        </button>
+        <!-- Logout -->
+        <button class="flex flex-col items-center justify-center p-2 text-black hover:text-green-500 transition-colors">
+          <i class="fa-solid fa-right-from-bracket text-2xl"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

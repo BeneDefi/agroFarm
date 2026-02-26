@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NPK 15:15:15</title>
+
+  <!-- Tailwind CSS CDN (CLI-compatible config via script) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        screens: {
+          xs: '375px',
+          sm: '430px',
+          md: '768px',
+          lg: '1024px',
+        },
+        extend: {
+          colors: {
+            'brand-green': '#40a829',
+            'brand-green-dark': '#2e8a1a',
+            'brand-olive': '#8a7a28',
+            'bag-green': '#2fa819',
+            'bag-lime': '#a8d400',
+            'qty-border': '#6b7280',
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            'card': '28px',
+          },
+          boxShadow: {
+            'btn': '0 2px 8px rgba(0,0,0,0.18)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ── Reset / base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: #e5e7eb;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Phone shell for desktop ── */
+    .phone-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 600px) {
+      body {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 2rem 1rem;
+        min-height: 100dvh;
+      }
+      .phone-shell {
+        min-height: auto;
+        border-radius: 48px;
+        box-shadow: 0 32px 80px rgba(0,0,0,0.28), 0 0 0 1px rgba(0,0,0,0.06);
+        overflow: hidden;
+      }
+    }
+
+    /* ── Status bar ── */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px 4px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: #111;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .battery-icon { font-size: 15px; }
+
+    /* ── Top image area ── */
+    .image-area {
+      background: #ffffff;
+      padding: 4px 20px 0;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .back-btn {
+      font-size: 20px;
+      color: #1a1a1a;
+      padding: 6px 0;
+      display: inline-block;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .product-image-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 8px 0 0;
+    }
+
+    /* ── Fertilizer bag SVG ── */
+    .bag-svg {
+      width: 220px;
+      height: auto;
+      filter: drop-shadow(0 12px 28px rgba(0,0,0,0.22));
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 374px) {
+      .bag-svg { width: 180px; }
+    }
+    @media (min-width: 430px) {
+      .bag-svg { width: 240px; }
+    }
+
+    /* ── Detail card ── */
+    .detail-card {
+      background: #e8e8e8;
+      border-radius: 28px 28px 0 0;
+      flex: 1;
+      padding: 28px 24px 0;
+      display: flex;
+      flex-direction: column;
+      margin-top: 8px;
+    }
+
+    .product-title {
+      font-size: clamp(22px, 5.5vw, 27px);
+      font-weight: 800;
+      color: #111;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+
+    .product-desc {
+      font-size: clamp(13px, 3.5vw, 15px);
+      color: #555;
+      font-weight: 500;
+      line-height: 1.55;
+      margin-top: 14px;
+    }
+
+    /* spacer between desc and bottom row */
+    .card-spacer { flex: 1; min-height: 24px; }
+
+    /* ── Quantity + Price row ── */
+    .bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .qty-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.6px solid #555;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #333;
+      font-size: 12px;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+      /* no JS — pure CSS :active feedback */
+    }
+    .qty-btn:active {
+      background: #555;
+      color: #fff;
+    }
+    .qty-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .price {
+      font-size: clamp(17px, 4.5vw, 20px);
+      font-weight: 800;
+      color: #111;
+      letter-spacing: -0.3px;
+    }
+
+    /* ── Action buttons ── */
+    .actions {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      font-size: clamp(14px, 3.8vw, 16px);
+      font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      padding: 15px 10px;
+      text-align: center;
+      letter-spacing: 0.1px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .btn:active {
+      filter: brightness(0.9);
+      transform: scale(0.98);
+    }
+    .btn-buy {
+      background: #40a829;
+      color: #fff;
+    }
+    .btn-cart {
+      background: #8a7a28;
+      color: #fff;
+    }
+
+    /* ── Home indicator ── */
+    .home-indicator {
+      width: 134px;
+      height: 5px;
+      background: #1a1a1a;
+      border-radius: 100px;
+      margin: 0 auto 10px;
+      flex-shrink: 0;
+    }
+
+    /* ── Responsive tweaks for very small screens ── */
+    @media (max-width: 359px) {
+      .status-bar { padding: 10px 16px 4px; font-size: 13px; }
+      .image-area { padding: 4px 14px 0; }
+      .detail-card { padding: 22px 16px 0; }
+      .actions { gap: 10px; }
+      .btn { padding: 13px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-shell">
+
+  <!-- ═══ STATUS BAR ═══ -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="status-icons">
+      <i class="fa-solid fa-signal"></i>
+      <i class="fa-solid fa-wifi"></i>
+      <i class="fa-solid fa-battery-full battery-icon"></i>
+    </div>
+  </div>
+
+  <!-- ═══ IMAGE AREA ═══ -->
+  <div class="image-area">
+    <!-- Back arrow -->
+    <div class="back-btn">
+      <i class="fa-solid fa-arrow-left"></i>
+    </div>
+
+    <!-- Product bag illustration (SVG — no external image dependency) -->
+    <div class="product-image-wrap">
+      <svg class="bag-svg" viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Bag body gradient (left-dark green → right-lighter) -->
+          <linearGradient id="bagBody" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#1e9612"/>
+            <stop offset="55%"  stop-color="#28b318"/>
+            <stop offset="100%" stop-color="#4ecb3a"/>
+          </linearGradient>
+
+          <!-- White upper-right panel gradient -->
+          <linearGradient id="whitePanelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="#f0f0f0"/>
+            <stop offset="100%" stop-color="#ffffff"/>
+          </linearGradient>
+
+          <!-- Yellow-green diagonal stripe -->
+          <linearGradient id="limeStripe" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#c8e600"/>
+            <stop offset="100%" stop-color="#9cbf00"/>
+          </linearGradient>
+
+          <!-- Bottom band gradient -->
+          <linearGradient id="bottomBand" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#166610"/>
+            <stop offset="100%" stop-color="#1a8010"/>
+          </linearGradient>
+
+          <!-- Drop shadow filter -->
+          <filter id="bagShadow" x="-10%" y="-4%" width="120%" height="115%">
+            <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="rgba(0,0,0,0.30)"/>
+          </filter>
+
+          <!-- Clip path for bag shape -->
+          <clipPath id="bagClip">
+            <path d="
+              M 50,28
+              Q 50,8 70,6
+              L 230,6
+              Q 250,8 250,28
+              L 264,318
+              Q 264,338 244,340
+              L 56,340
+              Q 36,338 36,318
+              Z
+            "/>
+          </clipPath>
+        </defs>
+
+        <!-- ── Bag body ── -->
+        <path
+          d="M 50,28 Q 50,8 70,6 L 230,6 Q 250,8 250,28 L 264,318 Q 264,338 244,340 L 56,340 Q 36,338 36,318 Z"
+          fill="url(#bagBody)"
+          filter="url(#bagShadow)"
+        />
+
+        <!-- ── White upper-right diagonal panel ── -->
+        <polygon
+          points="148,6  250,6  250,28  264,200  210,340  108,340"
+          fill="url(#whitePanelGrad)"
+          clip-path="url(#bagClip)"
+        />
+
+        <!-- ── Lime-green diagonal stripe ── -->
+        <polygon
+          points="118,6  148,6  200,340  168,340"
+          fill="url(#limeStripe)"
+          clip-path="url(#bagClip)"
+          opacity="0.95"
+        />
+
+        <!-- ── Giant leaf watermark (bottom-left) ── -->
+        <!-- leaf blade -->
+        <ellipse
+          cx="76" cy="270" rx="54" ry="82"
+          fill="none"
+          stroke="rgba(255,255,255,0.22)"
+          stroke-width="4"
+          transform="rotate(-18,76,270)"
+          clip-path="url(#bagClip)"
+        />
+        <!-- leaf vein -->
+        <line
+          x1="76" y1="190" x2="76" y2="348"
+          stroke="rgba(255,255,255,0.20)"
+          stroke-width="3"
+          transform="rotate(-18,76,270)"
+          clip-path="url(#bagClip)"
+        />
+
+        <!-- ── Top stitching / fold line ── -->
+        <rect x="36" y="26" width="228" height="8" fill="rgba(0,0,0,0.12)" clip-path="url(#bagClip)"/>
+
+        <!-- ── NPK logo area (white-panel, upper right) ── -->
+        <!-- Small leaf logo -->
+        <g transform="translate(164,38)">
+          <!-- leaf shape -->
+          <ellipse cx="12" cy="12" rx="11" ry="8" fill="#28b318" transform="rotate(-30,12,12)"/>
+          <ellipse cx="10" cy="14" rx="6"  ry="4"  fill="#1e9612" transform="rotate(-30,10,14)"/>
+          <line x1="4" y1="18" x2="18" y2="6" stroke="#fff" stroke-width="1.2"/>
+        </g>
+
+        <!-- NPK wordmark -->
+        <text
+          x="178" y="74"
+          font-family="'Arial Black', sans-serif"
+          font-size="28"
+          font-weight="900"
+          fill="#1a1a1a"
+          letter-spacing="-0.5"
+          text-anchor="middle"
+        >NPK</text>
+
+        <!-- Balance 15:15:15 -->
+        <text
+          x="178" y="91"
+          font-family="Arial, sans-serif"
+          font-size="11.5"
+          font-weight="600"
+          fill="#2a2a2a"
+          letter-spacing="0.2"
+          text-anchor="middle"
+        >Balance 15:15:15</text>
+
+        <!-- ── Small "Product From" badge (upper right corner) ── -->
+        <rect x="218" y="100" width="44" height="44" rx="6" fill="rgba(255,255,255,0.85)" clip-path="url(#bagClip)"/>
+        <text x="240" y="118" font-family="Arial,sans-serif" font-size="6.5" fill="#555" text-anchor="middle">Product From</text>
+        <!-- stylised "d" brand letter -->
+        <text x="240" y="137" font-family="'Arial Black',sans-serif" font-size="18" font-weight="900" fill="#d00" text-anchor="middle">d</text>
+
+        <!-- ── Bottom green band ── -->
+        <rect x="36" y="308" width="228" height="32" fill="url(#bottomBand)" clip-path="url(#bagClip)"/>
+
+        <!-- "Marketed by" text -->
+        <text x="150" y="320" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.75)" text-anchor="middle" letter-spacing="0.5">Marketed by</text>
+
+        <!-- Brand logo in bottom band -->
+        <text x="150" y="334" font-family="'Arial Black',sans-serif" font-size="10" font-weight="900" fill="#fff" text-anchor="middle" letter-spacing="1">⬡ NAL OTS</text>
+
+        <!-- ── Bag outline / edge highlight ── -->
+        <path
+          d="M 50,28 Q 50,8 70,6 L 230,6 Q 250,8 250,28 L 264,318 Q 264,338 244,340 L 56,340 Q 36,338 36,318 Z"
+          fill="none"
+          stroke="rgba(255,255,255,0.18)"
+          stroke-width="2"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <!-- ═══ DETAIL CARD ═══ -->
+  <div class="detail-card">
+
+    <!-- Product title -->
+    <h1 class="product-title">NPK -15:15:15</h1>
+
+    <!-- Description -->
+    <p class="product-desc">
+      NPK Prime 18:06:18+S+Mg Fertilizer For Vegetables Fruits and Flowers 100g 200g 500g 1kg
+    </p>
+
+    <!-- Flexible spacer -->
+    <div class="card-spacer"></div>
+
+    <!-- Quantity + Price -->
+    <div class="bottom-row">
+      <div class="qty-wrap">
+        <!-- Plus (increase) -->
+        <button class="qty-btn" aria-label="Increase quantity" type="button">
+          <i class="fa-solid fa-plus" style="font-size:11px;"></i>
+        </button>
+
+        <span class="qty-value">01</span>
+
+        <!-- Minus (decrease) -->
+        <button class="qty-btn" aria-label="Decrease quantity" type="button">
+          <i class="fa-solid fa-minus" style="font-size:11px;"></i>
+        </button>
+      </div>
+
+      <span class="price">RS.1500/=</span>
+    </div>
+
+    <!-- CTA buttons -->
+    <div class="actions">
+      <button class="btn btn-buy" type="button">Buy Now</button>
+      <button class="btn btn-cart" type="button">Add to Cart</button>
+    </div>
+
+    <!-- Home indicator -->
+    <div class="home-indicator"></div>
+
+  </div><!-- /detail-card -->
+
+</div><!-- /phone-shell -->
+
+</body>
+</html>

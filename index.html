@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroFarm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #1e5c1e;
+      --green-logo: #2d6e2d;
+      --yellow: #f5c518;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .splash {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      background: #1a1a2e;
+    }
+
+    /* Background farm photo using CSS gradient + SVG to approximate the field */
+    .bg-farm {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(60, 75, 100, 0.88) 0%,
+          rgba(40, 55, 70, 0.75) 30%,
+          rgba(30, 50, 30, 0.55) 60%,
+          rgba(20, 40, 20, 0.70) 100%
+        ),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80') center/cover no-repeat;
+      z-index: 0;
+    }
+
+    /* Overlay to match the dark-blue-grey cloudy sky feel */
+    .sky-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(70, 85, 110, 0.6) 0%,
+        rgba(50, 65, 85, 0.3) 40%,
+        transparent 65%
+      );
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100vh;
+      padding: clamp(16px, 5vw, 48px) clamp(12px, 4vw, 32px);
+    }
+
+    /* Status bar area */
+    .status-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      font-size: clamp(12px, 3.5vw, 16px);
+      font-weight: 700;
+      padding: 0 4px;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: clamp(4px, 1.5vw, 8px);
+    }
+
+    /* Headline */
+    .headline {
+      text-align: center;
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: clamp(22px, 7.5vw, 40px);
+      line-height: 1.25;
+      margin-top: clamp(12px, 4vh, 32px);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+
+    .headline .brand {
+      color: var(--yellow);
+      font-style: italic;
+    }
+
+    /* Underline swoosh */
+    .swoosh {
+      display: block;
+      margin: clamp(2px, 0.8vw, 6px) auto 0;
+      width: clamp(100px, 35vw, 180px);
+    }
+
+    /* Logo circle */
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: clamp(20px, 6vh, 56px) 0;
+    }
+
+    .logo-circle {
+      width: clamp(140px, 42vw, 210px);
+      height: clamp(140px, 42vw, 210px);
+      border-radius: 50%;
+      background: var(--green-logo);
+      border: clamp(4px, 1.2vw, 8px) solid white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .logo-icon-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(4px, 1.2vw, 8px);
+    }
+
+    /* Person+leaf icon using Font Awesome icons layered */
+    .icon-stack {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .icon-person {
+      color: white;
+      font-size: clamp(22px, 7vw, 38px);
+      position: absolute;
+      top: clamp(-22px, -7vw, -38px);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .icon-leaf {
+      color: white;
+      font-size: clamp(42px, 13vw, 72px);
+    }
+
+    .logo-text {
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: clamp(16px, 5vw, 26px);
+      letter-spacing: 0.02em;
+      margin-top: clamp(4px, 1.2vw, 8px);
+    }
+
+    /* Bottom app name */
+    .app-name-bottom {
+      color: white;
+      font-family: 'Lato', sans-serif;
+      font-size: clamp(13px, 4vw, 18px);
+      font-weight: 400;
+      text-align: center;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+      padding-bottom: clamp(8px, 2.5vh, 20px);
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .headline { animation: fadeUp 0.7s ease 0.1s both; }
+    .logo-wrap { animation: fadeUp 0.7s ease 0.3s both; }
+    .app-name-bottom { animation: fadeUp 0.5s ease 0.5s both; }
+
+    /* Battery icon custom */
+    .fa-battery-full { transform: rotate(0deg); }
+  </style>
+</head>
+<body>
+  <div class="splash">
+    <!-- Background -->
+    <div class="bg-farm"></div>
+    <div class="sky-overlay"></div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-full"></i>
+        </div>
+      </div>
+
+      <!-- Headline -->
+      <div>
+        <h1 class="headline">
+          Grow smarter with<br />
+          Our <span class="brand">AgroFarm</span>
+        </h1>
+        <!-- Swoosh underline -->
+        <svg class="swoosh" viewBox="0 0 180 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 14 Q90 2 170 14" stroke="#f5c518" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M155 10 Q165 14 170 14 Q168 8 162 6" stroke="#f5c518" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Logo -->
+      <div class="logo-wrap">
+        <div class="logo-circle">
+          <div class="logo-icon-wrap">
+            <!-- SVG replicating person+plant logo -->
+            <svg viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg"
+              style="width:clamp(65px,20vw,105px); height:auto; margin-bottom:clamp(2px,0.8vw,6px);">
+              <!-- Head -->
+              <circle cx="50" cy="10" r="9" fill="white"/>
+              <!-- Body arms up -->
+              <path d="M50 19 L50 55" stroke="white" stroke-width="5" stroke-linecap="round"/>
+              <!-- Left arm -->
+              <path d="M50 30 Q30 22 22 30" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <!-- Right arm -->
+              <path d="M50 30 Q70 22 78 30" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <!-- Left leg -->
+              <path d="M50 55 Q42 70 38 82" stroke="white" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <!-- Right leg -->
+              <path d="M50 55 Q58 70 62 82" stroke="white" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <!-- Large leaf left -->
+              <path d="M50 95 Q20 70 28 42 Q42 55 50 95Z" fill="white" opacity="0.95"/>
+              <!-- Large leaf right -->
+              <path d="M50 95 Q80 70 72 42 Q58 55 50 95Z" fill="white" opacity="0.85"/>
+              <!-- Stem -->
+              <line x1="50" y1="95" x2="50" y2="108" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="logo-text">AgroFarm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom App Name -->
+      <p class="app-name-bottom">AgroFarm</p>
+
+    </div>
+  </div>
+</body>
+</html>

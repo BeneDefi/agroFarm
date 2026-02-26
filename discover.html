@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroFarm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Nunito', 'sans-serif'],
+            body: ['Nunito Sans', 'sans-serif'],
+          },
+          colors: {
+            'agro-green': '#2d6a1f',
+            'agro-green-dark': '#1e4a14',
+            'agro-yellow': '#f5c518',
+            'agro-yellow-dark': '#d4a800',
+          },
+          backgroundImage: {
+            'farm': "url('https://images.unsplash.com/photo-1500651230702-0e2d8a49d4e8?w=800&q=80')",
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Nunito Sans', sans-serif; }
+    h1, h2, h3 { font-family: 'Nunito', sans-serif; }
+
+    .bg-farm-img {
+      background-image: url('https://images.unsplash.com/photo-1500651230702-0e2d8a49d4e8?w=900&q=80');
+      background-size: cover;
+      background-position: center bottom;
+    }
+
+    /* Overlay gradient */
+    .farm-overlay {
+      background: linear-gradient(
+        to bottom,
+        rgba(30, 55, 80, 0.72) 0%,
+        rgba(20, 40, 60, 0.55) 35%,
+        rgba(10, 30, 10, 0.45) 65%,
+        rgba(5, 20, 5, 0.65) 100%
+      );
+    }
+
+    .lang-underline {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .icon-circle {
+      width: clamp(70px, 18vw, 100px);
+      height: clamp(70px, 18vw, 100px);
+      background: rgba(255,255,255,0.92);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-circle i {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      color: #333;
+    }
+
+    .role-btn {
+      background: linear-gradient(135deg, #f5c518 0%, #d4a800 100%);
+      color: #1a1a00;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      border-radius: 9999px;
+      padding: clamp(0.45rem, 2vw, 0.7rem) clamp(1.4rem, 5vw, 2.5rem);
+      font-size: clamp(0.85rem, 3vw, 1.1rem);
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .role-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
+    .role-btn:active { transform: translateY(0); }
+
+    .discover-btn {
+      background: linear-gradient(135deg, #f5c518 0%, #c99a00 100%);
+      color: #1a1200;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      border-radius: 9999px;
+      padding: clamp(0.55rem, 2.5vw, 0.85rem) clamp(1.8rem, 7vw, 3rem);
+      font-size: clamp(0.85rem, 3.2vw, 1.05rem);
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .discover-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(0,0,0,0.35); }
+
+    .logo-circle {
+      width: clamp(90px, 22vw, 130px);
+      height: clamp(90px, 22vw, 130px);
+      background: #2d6a1f;
+      border-radius: 9999px;
+      border: 3px solid rgba(255,255,255,0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-circle i {
+      font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+      color: white;
+    }
+
+    .welcome-title {
+      font-size: clamp(1.9rem, 8vw, 3rem);
+      font-weight: 900;
+      color: #f5c518;
+      font-style: italic;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      line-height: 1.15;
+    }
+
+    .lang-bar {
+      font-size: clamp(0.75rem, 2.8vw, 0.95rem);
+      color: rgba(255,255,255,0.9);
+      display: flex;
+      align-items: center;
+      gap: clamp(0.5rem, 2vw, 1rem);
+    }
+
+    .popular-text {
+      font-size: clamp(0.8rem, 3vw, 1rem);
+      color: rgba(255,255,255,0.92);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Home bar */
+    .home-bar {
+      width: clamp(100px, 30vw, 140px);
+      height: 5px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 9999px;
+    }
+
+    /* Status bar */
+    .status-bar {
+      font-size: clamp(0.7rem, 3vw, 0.9rem);
+      color: white;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: clamp(0.5rem, 2vw, 0.75rem) clamp(0.75rem, 3vw, 1.25rem);
+    }
+  </style>
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen p-2 sm:p-4">
+
+  <!-- Phone Frame / Full Page -->
+  <div class="relative w-full max-w-sm mx-auto overflow-hidden rounded-3xl shadow-2xl bg-farm-img" style="min-height: 100svh; max-height: 900px;">
+
+    <!-- Farm background image -->
+    <div class="absolute inset-0 bg-farm-img"></div>
+
+    <!-- Overlay -->
+    <div class="farm-overlay absolute inset-0"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 flex flex-col min-h-screen" style="min-height: inherit;">
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="flex items-center gap-1.5">
+          <i class="fa-solid fa-signal text-white" style="font-size: clamp(0.65rem,2.5vw,0.85rem);"></i>
+          <i class="fa-solid fa-wifi text-white" style="font-size: clamp(0.65rem,2.5vw,0.85rem);"></i>
+          <i class="fa-solid fa-battery-full text-white" style="font-size: clamp(0.7rem,2.8vw,0.9rem);"></i>
+        </div>
+      </div>
+
+      <!-- Logo -->
+      <div class="flex justify-center mt-2 sm:mt-4">
+        <div class="logo-circle">
+          <i class="fa-solid fa-seedling"></i>
+          <span class="text-white font-bold mt-0.5" style="font-family:'Nunito',sans-serif; font-size: clamp(0.7rem, 2.5vw, 0.9rem);">AgroFarm</span>
+        </div>
+      </div>
+
+      <!-- Welcome Title -->
+      <div class="text-center px-4 mt-4 sm:mt-6">
+        <h1 class="welcome-title">Welcome To<br />AgroFarm</h1>
+      </div>
+
+      <!-- Language Selector -->
+      <div class="flex justify-center mt-4 sm:mt-5">
+        <div class="lang-bar">
+          <span>Choose Language</span>
+          <i class="fa-solid fa-bars"></i>
+          <span>English</span>
+          <span class="lang-underline">Sinhala</span>
+        </div>
+      </div>
+
+      <!-- Farmer / Dealer Cards -->
+      <div class="flex justify-center gap-6 sm:gap-10 mt-6 sm:mt-8 px-4">
+
+        <!-- Farmer -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="icon-circle">
+            <i class="fa-solid fa-person-digging"></i>
+          </div>
+          <button class="role-btn">Farmer</button>
+        </div>
+
+        <!-- Dealer -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="icon-circle">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <button class="role-btn">Dealer</button>
+        </div>
+
+      </div>
+
+      <!-- Spacer -->
+      <div class="flex-1"></div>
+
+      <!-- Bottom Section -->
+      <div class="flex flex-col items-center gap-4 pb-6 sm:pb-8 px-4">
+        <p class="popular-text">We're popular in agriculture<br />market globally</p>
+        <button class="discover-btn">Discover More</button>
+        <!-- Home indicator bar -->
+        <div class="home-bar mt-1"></div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroFarm</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    * { font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #1a1a2e;
+    }
+
+    .phone-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #2d3a2e;
+    }
+
+    /* Background: sky top, field bottom */
+    .bg-sky {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+        #5a6e7f 0%,
+        #7a8e9e 18%,
+        #8fa09e 30%,
+        #4a6a3a 48%,
+        #2d5220 58%,
+        #1e3d14 70%,
+        #162e0f 85%,
+        #0d1f09 100%
+      );
+      z-index: 0;
+    }
+
+    /* Stylized field rows */
+    .field-rows {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      top: 42%;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .field-rows svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Cloud/haze overlay */
+    .cloud-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 45%;
+      background: radial-gradient(ellipse at 60% 30%, rgba(180,190,200,0.18) 0%, transparent 70%),
+                  radial-gradient(ellipse at 20% 20%, rgba(160,175,185,0.12) 0%, transparent 60%);
+      z-index: 2;
+    }
+
+    /* Dark overlay for readability */
+    .dark-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,18,8,0.28);
+      z-index: 3;
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: clamp(32px, 8vw, 60px) clamp(20px, 5vw, 32px) clamp(24px, 6vw, 40px);
+    }
+
+    /* Status bar */
+    .status-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: clamp(18px, 5vw, 36px);
+    }
+
+    .status-time {
+      font-size: clamp(13px, 3.5vw, 15px);
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #fff;
+      font-size: clamp(11px, 3vw, 13px);
+    }
+
+    /* Logo circle */
+    .logo-circle {
+      width: clamp(110px, 30vw, 155px);
+      height: clamp(110px, 30vw, 155px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #3a7a2a, #1e5010);
+      border: clamp(3px, 0.8vw, 5px) solid rgba(255,255,255,0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: clamp(20px, 6vw, 36px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .logo-icon {
+      font-size: clamp(36px, 9vw, 52px);
+      color: #fff;
+      line-height: 1;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+    }
+
+    .logo-text {
+      font-size: clamp(13px, 3.5vw, 17px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    /* Auth options */
+    .auth-section {
+      text-align: center;
+      margin-bottom: clamp(14px, 4vw, 22px);
+    }
+
+    .auth-section p {
+      font-size: clamp(12px, 3.2vw, 15px);
+      color: rgba(255,255,255,0.92);
+      margin: 0 0 3px;
+      font-weight: 400;
+    }
+
+    .auth-section a {
+      font-size: clamp(12px, 3.2vw, 15px);
+      color: #e8c832;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .divider-line {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,0.22);
+      margin: clamp(10px, 3vw, 18px) 0;
+    }
+
+    /* Input field */
+    .input-wrapper {
+      width: 100%;
+      position: relative;
+      margin-bottom: clamp(22px, 6vw, 40px);
+      margin-top: clamp(8px, 2.5vw, 16px);
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(240,242,238,0.90);
+      border: none;
+      border-radius: 50px;
+      padding: clamp(12px, 3.5vw, 18px) clamp(52px, 13vw, 64px) clamp(12px, 3.5vw, 18px) clamp(20px, 5vw, 28px);
+      font-size: clamp(13px, 3.5vw, 16px);
+      color: #555;
+      outline: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      font-family: 'Poppins', sans-serif;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .input-field::placeholder {
+      color: #888;
+      font-weight: 400;
+    }
+
+    .input-icon {
+      position: absolute;
+      right: clamp(14px, 4vw, 20px);
+      top: 50%;
+      transform: translateY(-50%);
+      color: #555;
+      font-size: clamp(16px, 4.2vw, 20px);
+      pointer-events: none;
+    }
+
+    /* Login button */
+    .login-btn {
+      background: #e8c832;
+      border: none;
+      border-radius: 50px;
+      padding: clamp(13px, 3.8vw, 18px) clamp(48px, 12vw, 72px);
+      font-size: clamp(14px, 3.8vw, 18px);
+      font-weight: 600;
+      color: #1a1a1a;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(232,200,50,0.35), 0 2px 8px rgba(0,0,0,0.2);
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.02em;
+      transition: filter 0.15s;
+    }
+
+    .login-btn:active { filter: brightness(0.93); }
+
+    .login-btn i {
+      font-size: clamp(14px, 3.8vw, 18px);
+    }
+
+    /* Home indicator */
+    .home-indicator {
+      width: clamp(100px, 28vw, 134px);
+      height: 5px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 3px;
+      margin-top: auto;
+      margin-bottom: 6px;
+    }
+
+    /* Spacer to push form down */
+    .spacer { flex: 1; }
+
+    /* Responsive: On very small screens, keep everything proportional */
+    @media (max-width: 360px) {
+      .logo-circle {
+        width: 100px;
+        height: 100px;
+      }
+    }
+
+    /* On larger screens, show as phone mockup */
+    @media (min-width: 500px) {
+      .phone-wrapper {
+        background: #111;
+      }
+      .phone-screen {
+        min-height: 780px;
+        height: 780px;
+        border-radius: 44px;
+        box-shadow: 0 0 0 10px #222, 0 30px 80px rgba(0,0,0,0.7);
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-wrapper">
+    <div class="phone-screen">
+
+      <!-- Backgrounds -->
+      <div class="bg-sky"></div>
+
+      <!-- SVG Field rows -->
+      <div class="field-rows">
+        <svg viewBox="0 0 390 440" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soil rows perspective lines -->
+          <defs>
+            <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3a6a20"/>
+              <stop offset="40%" stop-color="#2a4a18"/>
+              <stop offset="100%" stop-color="#0d1f09"/>
+            </linearGradient>
+          </defs>
+          <rect width="390" height="440" fill="url(#soilGrad)"/>
+          <!-- Brown soil rows -->
+          <g fill="#1a1005" opacity="0.55">
+            <ellipse cx="195" cy="30" rx="300" ry="7"/>
+            <ellipse cx="195" cy="65" rx="290" ry="8"/>
+            <ellipse cx="195" cy="105" rx="270" ry="9"/>
+            <ellipse cx="195" cy="150" rx="250" ry="10"/>
+            <ellipse cx="195" cy="200" rx="230" ry="11"/>
+            <ellipse cx="195" cy="256" rx="210" ry="12"/>
+            <ellipse cx="195" cy="318" rx="200" ry="13"/>
+            <ellipse cx="195" cy="385" rx="200" ry="14"/>
+          </g>
+          <!-- Green plant rows -->
+          <g fill="#2d6618" opacity="0.7">
+            <ellipse cx="195" cy="15" rx="295" ry="5"/>
+            <ellipse cx="195" cy="48" rx="285" ry="6"/>
+            <ellipse cx="195" cy="84" rx="265" ry="6.5"/>
+            <ellipse cx="195" cy="126" rx="245" ry="7"/>
+            <ellipse cx="195" cy="173" rx="225" ry="8"/>
+            <ellipse cx="195" cy="226" rx="210" ry="9"/>
+            <ellipse cx="195" cy="285" rx="200" ry="10"/>
+            <ellipse cx="195" cy="350" rx="200" ry="11"/>
+            <ellipse cx="195" cy="420" rx="200" ry="12"/>
+          </g>
+          <!-- Foreground bright green plants -->
+          <g fill="#3d8020" opacity="0.6">
+            <ellipse cx="195" cy="400" rx="200" ry="22"/>
+            <ellipse cx="195" cy="430" rx="200" ry="18"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="cloud-overlay"></div>
+      <div class="dark-overlay"></div>
+
+      <!-- Content -->
+      <div class="content">
+
+        <!-- Status bar -->
+        <div class="status-bar">
+          <span class="status-time">9:41</span>
+          <div class="status-icons">
+            <i class="fa-solid fa-signal"></i>
+            <i class="fa-solid fa-wifi"></i>
+            <i class="fa-solid fa-battery-full"></i>
+          </div>
+        </div>
+
+        <!-- Logo -->
+        <div class="logo-circle">
+          <div class="logo-icon">
+            <!-- Custom SVG plant/person icon approximation using FA -->
+            <i class="fa-solid fa-seedling" style="font-size:inherit;"></i>
+          </div>
+          <span class="logo-text">AgroFarm</span>
+        </div>
+
+        <!-- Already have account -->
+        <div class="auth-section">
+          <p>Already have an account ?</p>
+          <a href="#">Login AgroFarm</a>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <!-- Don't have account -->
+        <div class="auth-section">
+          <p>Don't have account ? &nbsp;<a href="#">Register now</a></p>
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- Username input -->
+        <div class="input-wrapper">
+          <input
+            class="input-field"
+            type="text"
+            placeholder="User Name"
+          />
+          <span class="input-icon">
+            <i class="fa-solid fa-user-check"></i>
+          </span>
+        </div>
+
+        <!-- Login button -->
+        <button class="login-btn">
+          Login &nbsp;<i class="fa-solid fa-right-to-bracket"></i>
+        </button>
+
+        <!-- Home indicator -->
+        <div class="home-indicator" style="margin-top: clamp(24px, 6vw, 40px);"></div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>

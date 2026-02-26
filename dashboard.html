@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+    * { font-family: 'Nunito', sans-serif; }
+
+    body {
+      background-color: #e8ede9;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .phone-wrapper {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: #e8ede9;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Hero background */
+    .hero-bg {
+      background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 60%, #e8ede9 100%),
+        url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&q=80') center/cover no-repeat;
+      min-height: clamp(160px, 30vw, 220px);
+      position: relative;
+    }
+
+    /* Watermark wheat background */
+    .main-content {
+      background-color: #e8ede9;
+      position: relative;
+    }
+
+    .main-content::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cellipse cx='100' cy='100' rx='6' ry='18' fill='%23c8d8c8' opacity='0.4' transform='rotate(-20 100 100)'/%3E%3Cellipse cx='100' cy='76' rx='5' ry='13' fill='%23c8d8c8' opacity='0.3' transform='rotate(-30 100 76)'/%3E%3Cellipse cx='100' cy='55' rx='4' ry='10' fill='%23c8d8c8' opacity='0.2' transform='rotate(-15 100 55)'/%3E%3C/svg%3E");
+      background-size: 120px 120px;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-btn {
+      background: white;
+      border: 2px solid #222;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      aspect-ratio: 1;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-btn:active {
+      transform: scale(0.97);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .icon-circle {
+      width: clamp(52px, 14vw, 72px);
+      height: clamp(52px, 14vw, 72px);
+      border-radius: 50%;
+      background: #4caf50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-house {
+      font-size: clamp(22px, 6vw, 32px);
+      color: white;
+    }
+
+    .icon-market-wrapper {
+      width: clamp(52px, 14vw, 72px);
+      height: clamp(52px, 14vw, 72px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .market-icon {
+      font-size: clamp(36px, 10vw, 54px);
+      color: #e8742a;
+    }
+
+    .guide-icon {
+      font-size: clamp(36px, 10vw, 54px);
+      color: #8d5524;
+    }
+
+    .reports-icon-wrapper {
+      position: relative;
+      width: clamp(44px, 12vw, 60px);
+      height: clamp(52px, 14vw, 68px);
+    }
+
+    .clipboard-icon {
+      font-size: clamp(40px, 11vw, 58px);
+      color: #e8a020;
+    }
+
+    .search-bar {
+      background: #f5c842;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      padding: clamp(10px, 3vw, 14px) clamp(18px, 5vw, 24px);
+      gap: 10px;
+    }
+
+    .avatar-circle {
+      width: clamp(60px, 16vw, 80px);
+      height: clamp(60px, 16vw, 80px);
+      border-radius: 50%;
+      background: white;
+      border: 3px solid white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bottom-nav {
+      background: white;
+      border-top: 1px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: clamp(10px, 3vw, 18px) 0;
+      position: sticky;
+      bottom: 0;
+      z-index: 10;
+    }
+
+    .nav-icon {
+      font-size: clamp(20px, 5.5vw, 28px);
+      color: #333;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .nav-icon.active {
+      color: #111;
+    }
+
+    /* Status bar */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px 4px;
+    }
+
+    .status-time {
+      font-weight: 800;
+      font-size: clamp(14px, 3.5vw, 16px);
+      color: white;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: white;
+      font-size: clamp(11px, 3vw, 13px);
+    }
+
+    .card-label {
+      font-size: clamp(14px, 3.5vw, 16px);
+      font-weight: 700;
+      color: #222;
+    }
+
+    @media (max-width: 360px) {
+      .hero-bg { min-height: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-wrapper">
+
+  <!-- Hero Section with status bar -->
+  <div class="hero-bg flex flex-col">
+    <!-- Status bar -->
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <div class="status-icons">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+
+    <!-- Greeting Row -->
+    <div class="flex items-center justify-between px-5 pt-2 pb-6" style="margin-top: auto;">
+      <div>
+        <h1 class="font-black text-white leading-tight" style="font-size: clamp(26px, 7vw, 36px);">Hi , Amal</h1>
+        <p class="font-bold text-white/80" style="font-size: clamp(16px, 4.5vw, 22px);">Dashboard</p>
+      </div>
+      <!-- Avatar -->
+      <div class="avatar-circle">
+        <div class="flex flex-col items-center">
+          <i class="fas fa-user-tie" style="font-size: clamp(20px, 6vw, 28px); color: #444; margin-bottom: 2px;"></i>
+          <i class="fas fa-seedling" style="font-size: clamp(10px, 2.5vw, 13px); color: #4caf50;"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content flex-1 flex flex-col px-4 pt-5 pb-2">
+
+    <!-- Search Bar -->
+    <div class="search-bar mb-6 relative z-10">
+      <span class="font-semibold text-white/80 flex-1" style="font-size: clamp(14px, 4vw, 16px);">Search here...</span>
+      <div class="w-9 h-9 rounded-full bg-amber-400 flex items-center justify-center flex-shrink-0">
+        <i class="fas fa-search text-white" style="font-size: clamp(14px, 3.5vw, 17px);"></i>
+      </div>
+    </div>
+
+    <!-- Grid of Cards -->
+    <div class="grid grid-cols-2 gap-4 relative z-10">
+
+      <!-- Articles -->
+      <div class="card-btn p-3">
+        <div class="icon-circle">
+          <i class="fas fa-house icon-house"></i>
+        </div>
+        <span class="card-label">Articles</span>
+      </div>
+
+      <!-- Market -->
+      <div class="card-btn p-3">
+        <div class="icon-market-wrapper">
+          <i class="fas fa-store market-icon"></i>
+        </div>
+        <span class="card-label">Market</span>
+      </div>
+
+      <!-- Guide -->
+      <div class="card-btn p-3">
+        <div class="icon-market-wrapper">
+          <i class="fas fa-book-open guide-icon"></i>
+        </div>
+        <span class="card-label">Guide</span>
+      </div>
+
+      <!-- Reports -->
+      <div class="card-btn p-3">
+        <div class="icon-market-wrapper">
+          <i class="fas fa-clipboard-list clipboard-icon"></i>
+        </div>
+        <span class="card-label">Reports</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <i class="fas fa-house nav-icon active"></i>
+    <i class="fas fa-bars nav-icon"></i>
+    <i class="far fa-user-circle nav-icon"></i>
+    <i class="fas fa-right-from-bracket nav-icon"></i>
+  </div>
+
+</div>
+
+</body>
+</html>

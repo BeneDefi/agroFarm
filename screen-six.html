@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fertilizer Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'app-green': '#3a9e3f',
+            'app-green-dark': '#2e7d32',
+            'app-yellow': '#f5e118',
+            'app-bg': '#dceede',
+          },
+          fontFamily: {
+            sans: ['Arial', 'Helvetica', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .app-wrapper {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: #b0b0b0;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #dceede;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Hero image area */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: clamp(140px, 28vw, 200px);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-bg {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(to bottom, rgba(120,160,80,0.35) 0%, rgba(60,90,30,0.55) 100%),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80') center/cover no-repeat;
+    }
+
+    .hero-title {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: clamp(8px, 3vw, 16px) clamp(10px, 4vw, 20px);
+      font-size: clamp(26px, 7vw, 38px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      font-family: Arial Black, Arial, sans-serif;
+    }
+
+    /* Status bar */
+    .status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: clamp(6px, 2vw, 10px) clamp(12px, 4vw, 20px);
+      color: #fff;
+      font-size: clamp(11px, 3vw, 14px);
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    /* Background pattern overlay on body */
+    .body-area {
+      flex: 1;
+      position: relative;
+      padding: clamp(20px, 6vw, 40px) clamp(16px, 5vw, 32px) clamp(16px, 5vw, 30px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 4vw, 24px);
+    }
+
+    .body-area::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(100,180,80,0.12) 60px, transparent 60px),
+        radial-gradient(circle at 80% 70%, rgba(100,180,80,0.10) 80px, transparent 80px),
+        radial-gradient(circle at 50% 10%, rgba(80,160,60,0.08) 100px, transparent 100px);
+      pointer-events: none;
+      /* Vegetable/fruit watermark pattern using font awesome */
+    }
+
+    /* SVG watermark icons */
+    .watermark {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.08;
+    }
+
+    /* Green button base */
+    .green-btn {
+      width: 100%;
+      background: #3a9e3f;
+      border-radius: clamp(8px, 2.5vw, 14px);
+      color: #fff;
+      font-weight: 700;
+      font-size: clamp(15px, 4.2vw, 20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 4vw, 20px) clamp(16px, 4vw, 24px);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      letter-spacing: 0.3px;
+    }
+
+    .green-btn-area {
+      width: 100%;
+      background: #3a9e3f;
+      border-radius: clamp(8px, 2.5vw, 14px);
+      color: #fff;
+      font-weight: 700;
+      font-size: clamp(15px, 4.2vw, 20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(14px, 4vw, 20px) clamp(16px, 4vw, 24px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .area-input {
+      background: #fff;
+      border-radius: clamp(4px, 1.5vw, 8px);
+      color: #333;
+      font-size: clamp(13px, 3.5vw, 16px);
+      font-weight: 500;
+      padding: clamp(4px, 1.5vw, 8px) clamp(8px, 2vw, 14px);
+      border: none;
+      outline: none;
+      text-align: center;
+      width: clamp(60px, 20vw, 90px);
+    }
+
+    /* Submit button */
+    .submit-btn {
+      background: #f5e118;
+      border-radius: clamp(8px, 2.5vw, 14px);
+      color: #222;
+      font-weight: 800;
+      font-size: clamp(16px, 4.5vw, 22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 4vw, 20px) clamp(16px, 4vw, 24px);
+      border: none;
+      cursor: pointer;
+      align-self: center;
+      width: clamp(180px, 55vw, 240px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      border: 2px solid #e8d000;
+      letter-spacing: 0.5px;
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      background: #fff;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: clamp(10px, 3vw, 18px) clamp(4px, 2vw, 12px);
+      flex-shrink: 0;
+    }
+
+    .nav-icon {
+      color: #444;
+      font-size: clamp(20px, 5.5vw, 28px);
+      cursor: pointer;
+      padding: clamp(4px, 1.5vw, 8px);
+    }
+
+    @media (max-width: 375px) {
+      .hero-title { font-size: 22px; }
+      .green-btn, .green-btn-area { padding: 12px 14px; font-size: 14px; }
+      .submit-btn { font-size: 15px; padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <div class="app-container">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <i class="fa-solid fa-signal" style="font-size:clamp(10px,2.5vw,13px)"></i>
+            <i class="fa-solid fa-wifi" style="font-size:clamp(10px,2.5vw,13px)"></i>
+            <i class="fa-solid fa-battery-full" style="font-size:clamp(10px,2.5vw,13px)"></i>
+          </div>
+        </div>
+        <div class="hero-title">Fertilizer Guide</div>
+      </div>
+
+      <!-- Body -->
+      <div class="body-area">
+
+        <!-- Watermark pattern (Font Awesome icons as SVG inline) -->
+        <div class="watermark" aria-hidden="true">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Simple leaf/vegetable shapes as placeholders for watermark -->
+            <circle cx="15%" cy="20%" r="38" fill="#3a9e3f"/>
+            <circle cx="75%" cy="15%" r="28" fill="#3a9e3f"/>
+            <circle cx="88%" cy="55%" r="42" fill="#3a9e3f"/>
+            <circle cx="10%" cy="75%" r="30" fill="#3a9e3f"/>
+            <circle cx="55%" cy="90%" r="36" fill="#3a9e3f"/>
+            <circle cx="40%" cy="40%" r="22" fill="#3a9e3f"/>
+          </svg>
+        </div>
+
+        <!-- Coconut button -->
+        <button class="green-btn" type="button">Coconut</button>
+
+        <!-- Week button -->
+        <button class="green-btn" type="button">Week - 4</button>
+
+        <!-- Area row -->
+        <div class="green-btn-area">
+          <span>Area</span>
+          <input class="area-input" type="text" value="20 Hec" readonly />
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex:1;min-height:clamp(8px,4vw,24px);"></div>
+
+        <!-- Submit -->
+        <div style="display:flex;justify-content:center;">
+          <button class="submit-btn" type="button">Submit</button>
+        </div>
+
+        <div style="flex:1;min-height:clamp(4px,2vw,12px);"></div>
+
+      </div>
+
+      <!-- Bottom Nav -->
+      <nav class="bottom-nav">
+        <i class="fa-solid fa-house nav-icon"></i>
+        <i class="fa-solid fa-bars nav-icon"></i>
+        <i class="fa-regular fa-circle-user nav-icon"></i>
+        <i class="fa-solid fa-right-from-bracket nav-icon" style="transform:scaleX(-1);"></i>
+      </nav>
+
+    </div>
+  </div>
+</body>
+</html>
